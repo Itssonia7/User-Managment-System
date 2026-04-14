@@ -72,3 +72,19 @@ exports.getProfile = async (req, res) => {
         res.status(500).json({ message: "Error fetching profile" });
     }
 };
+
+exports.updateProfile = async (req, res) => {
+    try {
+        const { name, phone, address } = req.body;
+        
+        // We get the ID from the token (req.user.id) provided by our middleware
+        await db.execute(
+            'UPDATE users SET name = ?, phone = ?, address = ? WHERE id = ?',
+            [name, phone, address, req.user.id]
+        );
+
+        res.status(200).json({ message: "Profile updated successfully!" });
+    } catch (error) {
+        res.status(500).json({ message: "Error updating profile" });
+    }
+};
