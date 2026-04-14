@@ -1,0 +1,12 @@
+# Dependency folders (These are huge, npm install recreates them)
+node_modules/
+
+# Environment variables (Contains your 'soniya.7' password)
+.env
+
+# Local uploads (You don't want your test pictures on GitHub)
+uploads/*
+
+# OS generated files
+.DS_Store
+Thumbs.db
